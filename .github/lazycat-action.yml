@@ -1,0 +1,37 @@
+version: 1
+
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/readeck.lpk
+  target_arch: amd64
+
+update:
+  strategy: publish
+  allow_downgrade: false
+  version_source:
+    type: image
+    image: readeck
+
+build:
+  run_buildscript: false
+
+images:
+  - id: readeck
+    target: service
+    service: readeck
+    source: codeberg.org/readeck/readeck
+    channel: stable
+    tag_regex: '^\d+\.\d+\.\d+$'
+    delivery:
+      mode: direct
+
+stores:
+  official:
+    enabled: false
+  private:
+    enabled: true
+    skip_if_version_exists: true
+    name: Readeck
+    summary: 开源稍后阅读与网页永久归档应用，支持懒猫 OIDC 登录。

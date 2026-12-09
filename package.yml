@@ -1,0 +1,18 @@
+package: com.cursorzz.readeck
+version: 0.23.4
+name: readeck
+description: Readeck 是一个开源网络应用程序，允许您从网络上保存内容，以便您可以稍后访问并永久保存它。
+min_os_version: 1.5.0
+homepage: https://codeberg.org/readeck/readeck
+author: readeck
+license: AGPL-3.0
+locales:
+  zh-CN:
+    name: Readeck
+    description: Readeck 是一个开源网络应用程序，允许您保存网页内容，以便您可以稍后访问并永久保存它。
+  en-US:
+    name: Readeck
+    description: An open-source web application for saving web content to read later and preserve permanently.
+permissions:
+  required:
+    - net.internet
